@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Optimization -->
+  <title>Happy Birthday! 🎂 A Magical Interactive Celebration</title>
+  <meta name="description" content="Unwrap a virtual surprise gift, blow out 3D interactive candles, play balloon popping games, and view personalized memories in this premium custom birthday celebration page." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Tailwind CSS Framework -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Premium Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+  
+  <!-- Canvas Confetti Library CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body data-theme="sunset">
+
+  <!-- Twinkling Background Canvas Sparkles -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Ambient Darkener Spotlight Overlay (For candle blow-out event) -->
+  <div id="ambient-darkener" class="ambient-darkener"></div>
+
+  <!-- Background Decorative Balloons Floating Slow -->
+  <div class="balloon-decor" style="left: 8%; animation-duration: 25s; background: rgba(255, 77, 109, 0.15)"></div>
+  <div class="balloon-decor" style="left: 45%; animation-duration: 28s; background: rgba(77, 171, 247, 0.12); animation-delay: 2s"></div>
+  <div class="balloon-decor" style="left: 85%; animation-duration: 22s; background: rgba(218, 119, 242, 0.15); animation-delay: 4s"></div>
+  <div class="balloon-decor" style="left: 25%; animation-duration: 30s; background: rgba(105, 219, 124, 0.1); animation-delay: 6s"></div>
+
+  <!-- =========================================
+       COUNTDOWN SCREEN WRAPPER
+       ========================================= -->
+  <div id="countdown-wrapper" class="hidden min-h-screen w-full flex items-center justify-center p-4 relative z-10">
+    <div class="birthday-card max-w-xl w-full p-8 md:p-12">
+      <div class="profile-img-container mb-6">
+        <div class="profile-img-glow"></div>
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=500&auto=format&fit=crop" alt="Birthday Profile Countdown" class="profile-img" />
+      </div>
+
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-4 font-accent">The Magic is Loading... 💫</h2>
+      <p class="text-white/80 text-sm md:text-base mb-8 max-w-sm mx-auto">
+        Counting down the seconds until we celebrate <span id="countdown-target-name" class="text-yellow-300 font-bold">Manikandan</span>'s special day!
+      </p>
+
+      <!-- Live Digital Glass Clock Grid -->
+      <div class="grid grid-cols-4 gap-2 md:gap-4 max-w-md mx-auto mb-6">
+        <!-- Days -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-2 md:p-3 text-center shadow-lg">
+          <div id="timer-days" class="text-2xl md:text-4xl font-extrabold text-white">00</div>
+          <div class="text-[9px] md:text-xs text-white/60 uppercase font-semibold mt-1">Days</div>
+        </div>
+        <!-- Hours -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-2 md:p-3 text-center shadow-lg">
+          <div id="timer-hours" class="text-2xl md:text-4xl font-extrabold text-white">00</div>
+          <div class="text-[9px] md:text-xs text-white/60 uppercase font-semibold mt-1">Hours</div>
+        </div>
+        <!-- Minutes -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-2 md:p-3 text-center shadow-lg">
+          <div id="timer-minutes" class="text-2xl md:text-4xl font-extrabold text-white">00</div>
+          <div class="text-[9px] md:text-xs text-white/60 uppercase font-semibold mt-1">Mins</div>
+        </div>
+        <!-- Seconds -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-2 md:p-3 text-center shadow-lg">
+          <div id="timer-seconds" class="text-2xl md:text-4xl font-extrabold text-white">00</div>
+          <div class="text-[9px] md:text-xs text-white/60 uppercase font-semibold mt-1">Secs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================
+       MAIN CELEBRATION DASHBOARD WRAPPER
+       ========================================= -->
+  <div id="celebration-wrapper" class="hidden min-h-screen w-full flex flex-col items-center justify-start py-12 px-4 relative z-10">
+    
+    <!-- Hero Header Card -->
+    <div class="birthday-card max-w-3xl w-full p-6 md:p-10 mb-10 mx-auto">
+      <!-- Profile Picture Container -->
+      <div class="profile-img-container mb-6">
+        <div class="profile-img-glow"></div>
+        <img src="thayoli.jpg" alt="Birthday" class="profile-img" />
+      </div>
+
+      <div class="text-xs font-bold tracking-widest text-yellow-300 uppercase mb-2">✨ Sparkles & Celebration ✨</div>
+      
+      <!-- H1 Main Header -->
+      <h1 id="celebration-title" class="text-4xl md:text-5xl font-extrabold font-accent mt-2 leading-tight">
+        Happy Birthday, <span id="main-profile-name" class="gradient-text">Manikandan</span>! 🎂
+      </h1>
+
+      <!-- Typing Custom Greetings -->
+      <div class="typing-container text-white/95 mt-6 font-medium text-lg leading-relaxed max-w-xl mx-auto">
+        <div id="typing-greetings">Wishing you endless happiness, success, love, and unforgettable memories!</div>
+      </div>
+
+      <!-- Sparkles Emojis Indicator -->
+      <div class="text-2xl mt-4 animate-bounce">✨ 🎉 ✨</div>
+
+      <!-- Inspirational Quote -->
+      <p id="quote-display" class="mt-6 text-base italic text-white/80 max-w-lg mx-auto border-t border-white/10 pt-6">
+        “Count your life by smiles, not tears. Count your age by friends, not years.”
+      </p>
+    </div>
+  </div>
+
+
+
+
+  <!-- =========================================
+       CUSTOM RECORD MUSIC PLAYER CONTROLS
+       ========================================= -->
+  <div id="music-player" class="music-player-container" title="Click to play music">
+    <div class="vinyl-disc"></div>
+    <div class="waveform">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+  </div>
+
+
+  <!-- =========================================
+       VISUAL CONTROL DRAWER PANEL
+       ========================================= -->
+
+  <!-- Panel Body -->
+  <div id="customizer-panel" class="customizer-panel text-white">
+    <div class="customizer-header">
+      <h3 class="text-lg font-bold font-accent flex items-center gap-2"><i class="fas fa-magic text-yellow-400"></i> Page Editor</h3>
+      <button id="customizer-close" class="text-white/60 hover:text-white transition-colors"><i class="fas fa-times text-lg"></i></button>
+    </div>
+    
+    <div class="customizer-body">
+      <form id="customizer-form">
+        
+        <!-- Birthday Person Name -->
+        <div class="form-group">
+          <label for="edit-name" class="form-label">Name of Birthday Person</label>
+          <input type="text" id="edit-name" class="form-control" placeholder="E.g., Manikandan" value="Manikandan" />
+        </div>
+
+        <!-- Countdown Date Picker -->
+        <div class="form-group">
+          <label for="edit-birthdate" class="form-label">Countdown Date & Time (Optional)</label>
+          <input type="datetime-local" id="edit-birthdate" class="form-control" />
+          <span class="text-[10px] text-white/40 mt-1 block">Leave empty to immediately unlock the celebration.</span>
+        </div>
+
+        <!-- Custom Greeting Header -->
+        <div class="form-group">
+          <label for="edit-greeting" class="form-label">Typing Congratulations Greeting</label>
+          <textarea id="edit-greeting" class="form-control h-20 resize-none" placeholder="Write custom warm greetings..."></textarea>
+        </div>
+
+        <!-- Custom Quote -->
+        <div class="form-group">
+          <label for="edit-quote" class="form-label">Inspirational Quote</label>
+          <input type="text" id="edit-quote" class="form-control" placeholder="E.g., “Count your life by smiles...”" />
+        </div>
+
+        <!-- Theme Selector Row -->
+        <div class="form-group">
+          <label class="form-label">Premium Theme</label>
+          <div class="theme-selector">
+            <div class="theme-opt active" data-val="sunset" title="Sunset Dream (Soft Pastels)"></div>
+            <div class="theme-opt" data-val="gold" title="Royal Gold & Black"></div>
+            <div class="theme-opt" data-val="twinkles" title="Midnight Twinkles (Space Starry)"></div>
+            <div class="theme-opt" data-val="neon" title="Neon Cyber Synth"></div>
+            <div class="theme-opt" data-val="emerald" title="Mint Emerald (Fireflies Sage)"></div>
+          </div>
+        </div>
+
+
+
+        <!-- Custom Music Source -->
+        <div class="form-group">
+          <label for="edit-music" class="form-label">Music Track Source Link (MP3 URL)</label>
+          <input type="text" id="edit-music" class="form-control text-xs" placeholder="birthday.mp3 or custom audio url" />
+        </div>
+
+
+
+        <!-- Action Grid -->
+        <div class="grid grid-cols-2 gap-3 mt-8">
+          <button id="customizer-apply" class="btn-premium py-3 text-sm">Apply Preview ⚡</button>
+          <button id="customizer-share" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-2xl text-sm py-3 transition-colors shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-1.5"><i class="fas fa-paper-plane text-xs"></i> Get Share Link</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="music.js"></script>
+  <script src="customizer.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
